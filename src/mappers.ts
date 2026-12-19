@@ -262,8 +262,11 @@ export function parseHtmlReceiptLines(html: string): {
   lines: ReceiptLine[];
   totalDiscount?: number;
 } {
-  const start = html.indexOf('<span class="purchase_list">');
-  if (start < 0) return { lines: [] };
+  const listMarker = '<span class="purchase_list">';
+  const listAt = html.indexOf(listMarker);
+  if (listAt < 0) return { lines: [] };
+  // Skip the wrapper itself: live receipts put the first article span on the same line.
+  const start = listAt + listMarker.length;
   const stopMarkers = [
     '<span class="purchase_summary">',
     '<span class="total_payment">',
@@ -284,10 +287,17 @@ export function parseHtmlReceiptLines(html: string): {
     if (!spanMatch) continue;
     const attrs = spanMatch[1];
     const classAttr = extractAttr(attrs, "class") || "";
-    const plain = decodeHtmlEntities(rawLine.replace(/<[^>]+>/g, "")).trim();
+    // Drop thousands separators (`1&nbsp;298`) before decoding, so amounts stay one token.
+    const plain = decodeHtmlEntities(
+      rawLine.replace(/(\d)&nbsp;(?=\d{3}\b)/g, "$1").replace(/<[^>]+>/g, "")
+    ).trim();
     if (!plain) continue;
 
-    if (lines.length > 0 && /\bkg\s*x\s*\d+,\d{2}/i.test(plain)) {
+    if (/^-?\d+,\d+\s*(db|kg)\s*\*/i.test(plain)) {
+      // Hungarian quantity sub-line (`2,000 db * 649,00 Ft /db`, negative for voids) precedes its article line,
+      // which carries the same data-art-quantity / data-unit-price attributes.
+      continue;
+    } else if (lines.length > 0 && /\bkg\s*x\s*\d+,\d{2}/i.test(plain)) {
       // Weighted sub-line (also carries class="article" on live HTML receipts)
       const weightMatch = plain.match(/(\d+,\d+)\s*kg\s*x\s*(\d+,\d{2})/i);
       if (weightMatch) {
@@ -316,7 +326,10 @@ export function parseHtmlReceiptLines(html: string): {
           taxGroup,
         });
       } else {
-        const priceMatch = plain.match(/(-?\d+,\d{2})\s*([A-Z])?\s*$/);
+        // `6,56 A` (EUR, decimals) or `1298  C00` / `50 eE00` (HUF, whole forints with a tax code)
+        const priceMatch =
+          plain.match(/(-?\d+,\d{2})\s*([A-Z])?\s*$/) ||
+          plain.match(/\s(-?\d+)\s+[a-z]?([A-Z]\d{2})\s*$/);
         const price = priceMatch ? parseNumeric(priceMatch[1]) : unitPrice;
         lines.push({
           description,
@@ -330,7 +343,8 @@ export function parseHtmlReceiptLines(html: string): {
       classAttr.includes("discount") ||
       /-\d+,\d{2}\s*$/.test(plain)
     ) {
-      const amtMatch = plain.match(/(-\d+,\d{2})/);
+      const amtMatch =
+        plain.match(/(-\d+,\d{2})/) || plain.match(/\s(-\d+)\s*(?:[a-z]?[A-Z]\d{2})?\s*$/);
       const amt = amtMatch ? Math.abs(parseNumeric(amtMatch[1]) ?? 0) : 0;
       if (amt > 0 && lines.length > 0) {
         const prev = lines[lines.length - 1];
