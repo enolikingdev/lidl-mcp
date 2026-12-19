@@ -13,6 +13,10 @@ export interface CountryContext {
   zoneId: string;
   /** Country webshop base URL (e.g. "https://www.lidl.nl", "https://www.lidl.de"). */
   shopBaseUrl: string;
+  /** ISO 4217 currency code (e.g. "EUR", "HUF"). */
+  currencyCode: string;
+  /** Currency symbol as Lidl prints it (e.g. "€", "Ft"); used when an upstream payload omits it. */
+  currencySymbol: string;
 }
 
 const COUNTRY_PRESETS: Record<string, CountryContext> = {
@@ -23,6 +27,8 @@ const COUNTRY_PRESETS: Record<string, CountryContext> = {
     locale: "nl_NL",
     zoneId: "Europe/Amsterdam",
     shopBaseUrl: "https://www.lidl.nl",
+    currencyCode: "EUR",
+    currencySymbol: "€",
   },
   de: {
     country: "de",
@@ -31,6 +37,8 @@ const COUNTRY_PRESETS: Record<string, CountryContext> = {
     locale: "de_DE",
     zoneId: "Europe/Berlin",
     shopBaseUrl: "https://www.lidl.de",
+    currencyCode: "EUR",
+    currencySymbol: "€",
   },
   hu: {
     country: "hu",
@@ -39,6 +47,8 @@ const COUNTRY_PRESETS: Record<string, CountryContext> = {
     locale: "hu_HU",
     zoneId: "Europe/Budapest",
     shopBaseUrl: "https://www.lidl.hu",
+    currencyCode: "HUF",
+    currencySymbol: "Ft",
   },
 };
 
@@ -85,5 +95,7 @@ export function resolveCountry(
     locale: `${language}_${iso}`,
     zoneId: "Europe/Amsterdam",
     shopBaseUrl: `https://www.lidl.${code}`,
+    currencyCode: "EUR",
+    currencySymbol: "€",
   };
 }

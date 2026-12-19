@@ -54,7 +54,8 @@ export function mapCampaign(raw: any, groupTitle?: string): LidlCampaign {
 
 export function mapOfferProduct(
   raw: any,
-  campaign?: { id?: string; title?: string }
+  campaign?: { id?: string; title?: string },
+  country?: string
 ): LidlOfferProduct {
   const mp = raw?.mainPrice;
   const priceNow =
@@ -78,7 +79,7 @@ export function mapOfferProduct(
         ? {
             now: priceNow,
             was: typeof mp?.oldPrice === "number" ? mp.oldPrice : undefined,
-            currency: mp?.symbol || "€",
+            currency: mp?.symbol || resolveCountry(country).currencySymbol,
             discountLabel: mp?.discount || undefined,
             disclaimers: Array.isArray(mp?.disclaimers)
               ? mp.disclaimers.filter((d: unknown): d is string => typeof d === "string" && d.length > 0)
@@ -111,7 +112,8 @@ export function mapOfferProduct(
 
 export function mapShopSearchProduct(
   item: any,
-  shopBaseUrl?: string
+  shopBaseUrl?: string,
+  country?: string
 ): LidlShopProductSummary {
   const d = item?.gridbox?.data ?? item ?? {};
   const priceObj = d?.price;
@@ -146,7 +148,10 @@ export function mapShopSearchProduct(
         ? {
             now: priceNow,
             was: oldPrice,
-            currency: priceObj?.currencySymbol || priceObj?.currencyCode || "€",
+            currency:
+              priceObj?.currencySymbol ||
+              priceObj?.currencyCode ||
+              resolveCountry(country).currencySymbol,
             discountLabel:
               typeof pct === "number" && pct > 0 ? `-${pct}%` : undefined,
           }
@@ -342,7 +347,7 @@ export function parseHtmlReceiptLines(html: string): {
 }
 
 export function mapReceipt(raw: any, country?: string): Receipt {
-  const { zoneId } = resolveCountry(country);
+  const { zoneId, currencySymbol } = resolveCountry(country);
   const rawLines = raw?.itemsLine || raw?.lines || raw?.items || [];
   let lines: ReceiptLine[] | undefined =
     Array.isArray(rawLines) && rawLines.length > 0
@@ -412,7 +417,7 @@ export function mapReceipt(raw: any, country?: string): Receipt {
           raw?.totalSavings ??
           raw?.savings
       ) ?? htmlTotalDiscount,
-    currency: raw?.currency?.symbol || raw?.currency || "EUR",
+    currency: raw?.currency?.symbol || raw?.currency || currencySymbol,
     storeId: storeObj?.id || raw?.storeCode || raw?.storeId || undefined,
     storeName,
     isFavorite: typeof raw?.isFavorite === "boolean" ? raw.isFavorite : undefined,

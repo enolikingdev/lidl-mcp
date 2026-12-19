@@ -27,3 +27,25 @@ test("planner handles Hungarian receipt lines", () => {
   assert.equal(isDepositItem("Trappista sajt"), false);
   assert.ok(scoreProductMatch("Trappista sajt", "Pilos trappista sajt 500 g") > 0.4);
 });
+
+test("currency fallback follows the country when upstream omits it", async () => {
+  const { mapReceipt, mapOfferProduct, mapShopSearchProduct } = await import("../src/mappers.js");
+  assert.equal(resolveCountry("hu").currencyCode, "HUF");
+  assert.equal(resolveCountry("nl").currencySymbol, "€");
+
+  // Receipt detail payloads carry no currency field.
+  assert.equal(mapReceipt({ id: "t1", totalAmount: 12345 }, "hu").currency, "Ft");
+  assert.equal(mapReceipt({ id: "t1", totalAmount: 12.5 }, "de").currency, "€");
+  // An explicit upstream currency still wins.
+  assert.equal(mapReceipt({ id: "t1", currency: { symbol: "Ft" } }, "nl").currency, "Ft");
+
+  assert.equal(
+    mapOfferProduct({ id: "o1", mainPrice: { price: 399 } }, undefined, "hu").price?.currency,
+    "Ft"
+  );
+  assert.equal(
+    mapShopSearchProduct({ gridbox: { data: { erpNumber: "1", price: { price: 1999 } } } }, undefined, "hu")
+      .price?.currency,
+    "Ft"
+  );
+});

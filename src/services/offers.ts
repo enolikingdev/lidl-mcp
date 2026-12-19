@@ -81,7 +81,7 @@ export async function getCampaignOffers(
     title: String(raw?.title || ""),
     subtitle: raw?.subtitle || undefined,
     products: (Array.isArray(raw?.products) ? raw.products : []).map((p: any) =>
-      mapOfferProduct(p, campaign)
+      mapOfferProduct(p, campaign, ctx.country)
     ),
   };
 }
@@ -182,7 +182,7 @@ export async function getLeafletProduct(
       query: options.storeId ? { storeId: options.storeId } : undefined,
     }
   );
-  return mapOfferProduct(raw);
+  return mapOfferProduct(raw, undefined, ctx.country);
 }
 
 export async function searchShopProducts(
@@ -223,7 +223,7 @@ export async function searchShopProducts(
     offset,
     limit: fetchsize,
     products: items.map((item: any) =>
-      mapShopSearchProduct(item, ctx.shopBaseUrl)
+      mapShopSearchProduct(item, ctx.shopBaseUrl, ctx.country)
     ),
   };
 }
