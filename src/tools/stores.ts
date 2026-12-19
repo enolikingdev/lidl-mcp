@@ -15,14 +15,14 @@ export function registerStoreTools(server: McpServer, c: LidlClient): void {
     {
       title: "Search Lidl Stores",
       description:
-        "Search Lidl stores in NL or DE by city, postal code, street, storeId/storeKey (e.g. 'NL0135', 'DE0347'), or coordinates. Works without authentication and is cached.",
+        "Search Lidl stores in NL, DE or HU by city, postal code, street, storeId/storeKey (e.g. 'NL0135', 'DE0347'), or coordinates. Works without authentication and is cached.",
       annotations: { readOnlyHint: true },
       inputSchema: z.object({
         country: countryField,
         query: z
           .string()
           .optional()
-          .describe("City, postal code, address, or store ID/key (e.g. 'Amsterdam', '1074 BJ', 'Berlin')."),
+          .describe("City, postal code, address, or store ID/key (e.g. 'Amsterdam', '1074 BJ', 'Berlin', 'Budapest', '1117')."),
         latitude: z
           .number()
           .optional()
@@ -75,7 +75,7 @@ export function registerStoreTools(server: McpServer, c: LidlClient): void {
     {
       title: "Get Favorite Lidl Store",
       description:
-        "Get the authenticated user's favorite Lidl store for the selected country ('nl' or 'de').",
+        "Get the authenticated user's favorite Lidl store for the selected country ('nl', 'de' or 'hu').",
       annotations: { readOnlyHint: true },
       inputSchema: z.object({
         country: countryField,
@@ -90,7 +90,7 @@ export function registerStoreTools(server: McpServer, c: LidlClient): void {
     {
       title: "Set Favorite Lidl Store",
       description:
-        "Set the authenticated user's favorite Lidl store for the selected country ('nl' or 'de').",
+        "Set the authenticated user's favorite Lidl store for the selected country ('nl', 'de' or 'hu').",
       annotations: {
         readOnlyHint: false,
         destructiveHint: false,

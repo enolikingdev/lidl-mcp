@@ -53,7 +53,7 @@ export function registerAccountTools(server: McpServer, c: LidlClient): void {
     {
       title: "Get Lidl Plus Member Profile",
       description:
-        "Get Lidl Accounts user info (name, email) and Lidl Plus loyalty card details for the selected country ('nl' or 'de').",
+        "Get Lidl Accounts user info (name, email) and Lidl Plus loyalty card details for the selected country ('nl', 'de' or 'hu').",
       annotations: { readOnlyHint: true },
       inputSchema: z.object({
         country: countryField,
@@ -68,7 +68,7 @@ export function registerAccountTools(server: McpServer, c: LidlClient): void {
     {
       title: "Get Lidl Plus Loyalty Program (Card, Stampcards & Deposits)",
       description:
-        "Fetch Lidl Plus loyalty program status/points summary, active stampcards, and bottle deposit balances for the selected country ('nl' or 'de').",
+        "Fetch Lidl Plus loyalty program status/points summary, active stampcards, and bottle deposit balances for the selected country ('nl', 'de' or 'hu').",
       annotations: { readOnlyHint: true },
       inputSchema: z.object({
         country: countryField,

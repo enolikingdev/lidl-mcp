@@ -59,6 +59,18 @@ const STOPWORDS = new Set([
   "rabatt",
   "sparen",
   "gratis",
+  // Hungarian (accent-folded)
+  "es",
+  "az",
+  "egy",
+  "db",
+  "darab",
+  "csomag",
+  "akcio",
+  "akcios",
+  "kedvezmeny",
+  "ingyen",
+  "ft",
 ]);
 
 const TOKEN_EXPANSIONS: Record<string, string> = {
@@ -72,7 +84,7 @@ const TOKEN_EXPANSIONS: Record<string, string> = {
   halbvoll: "halfvolle",
 };
 
-const DEPOSIT_PATTERN = /\b(pfand|statiegeld|emballage|leergut)\b/i;
+const DEPOSIT_PATTERN = /\b(pfand|statiegeld|emballage|leergut|betetdij|visszavaltasi)\b/i;
 
 /** Fold diacritics and normalize product text for stable aggregation and matching. */
 export function normalizeProductName(input: string): string {
@@ -83,7 +95,7 @@ export function normalizeProductName(input: string): string {
     .replace(/[\u0300-\u036f]/g, "");
 
   return folded
-    .replace(/\b\d+(?:[.,]\d+)?\s*(?:kg|gr|g|ml|cl|l|stuks|st|stk|x)\b/gi, " ")
+    .replace(/\b\d+(?:[.,]\d+)?\s*(?:kg|dkg|gr|g|ml|cl|dl|l|stuks|st|stk|db|x)\b/gi, " ")
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
     .replace(/\s+/g, " ");
@@ -91,7 +103,7 @@ export function normalizeProductName(input: string): string {
 
 /** Detect bottle/crate deposit lines (Pfand / Statiegeld) so they do not pollute grocery staples. */
 export function isDepositItem(description: string): boolean {
-  return DEPOSIT_PATTERN.test(description);
+  return DEPOSIT_PATTERN.test(normalizeProductName(description));
 }
 
 /** Tokenize normalized text into meaningful search stems (expanding common Lidl POS abbreviations). */
@@ -401,7 +413,7 @@ export function aggregateRegularProducts(
 }
 
 /**
- * Analyze purchase history for a single country ('nl' or 'de') and identify
+ * Analyze purchase history for a single country ('nl', 'de' or 'hu') and identify
  * regularly bought products, purchase cadence, and restock candidates.
  */
 export async function getRegularProducts(
@@ -527,7 +539,7 @@ export interface PlanGroceryTripOptions {
 }
 
 /**
- * Plan a grocery trip for a single country ('nl' or 'de') by matching regular
+ * Plan a grocery trip for a single country ('nl', 'de' or 'hu') by matching regular
  * purchases and optional extra items against active weekly offers and coupons.
  */
 export async function planGroceryTrip(

@@ -15,7 +15,7 @@ export function registerCouponTools(server: McpServer, c: LidlClient): void {
     {
       title: "Get Lidl Plus Coupons & Promotions",
       description:
-        "List active Lidl Plus coupons/promotions for NL or DE. Uses the authenticated member list when logged in, and falls back to public anonymous promotions otherwise.",
+        "List active Lidl Plus coupons/promotions for NL, DE or HU. Uses the authenticated member list when logged in, and falls back to public anonymous promotions otherwise.",
       annotations: { readOnlyHint: true },
       inputSchema: z.object({
         country: countryField,
@@ -48,7 +48,7 @@ export function registerCouponTools(server: McpServer, c: LidlClient): void {
     {
       title: "Activate a Lidl Plus Coupon",
       description:
-        "Activate a Lidl Plus coupon for the selected country ('nl' or 'de') so it applies at checkout.",
+        "Activate a Lidl Plus coupon for the selected country ('nl', 'de' or 'hu') so it applies at checkout.",
       annotations: {
         readOnlyHint: false,
         destructiveHint: false,
@@ -75,7 +75,7 @@ export function registerCouponTools(server: McpServer, c: LidlClient): void {
     {
       title: "Deactivate a Lidl Plus Coupon",
       description:
-        "Deactivate a previously activated Lidl Plus coupon for the selected country ('nl' or 'de').",
+        "Deactivate a previously activated Lidl Plus coupon for the selected country ('nl', 'de' or 'hu').",
       annotations: {
         readOnlyHint: false,
         destructiveHint: false,
@@ -102,7 +102,7 @@ export function registerCouponTools(server: McpServer, c: LidlClient): void {
     {
       title: "Get Coupon Plus Spend Goals",
       description:
-        "Get active Lidl Coupon Plus spend milestones and reward progress for the selected country ('nl' or 'de').",
+        "Get active Lidl Coupon Plus spend milestones and reward progress for the selected country ('nl', 'de' or 'hu').",
       annotations: { readOnlyHint: true },
       inputSchema: z.object({
         country: countryField,

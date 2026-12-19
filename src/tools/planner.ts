@@ -13,7 +13,7 @@ export function registerPlannerTools(server: McpServer, c: LidlClient): void {
     {
       title: "Analyze Regular Lidl Purchases",
       description:
-        "Analyze past digital receipts for a single country ('nl' or 'de') to identify regularly purchased items, average prices, purchase cadence, and restock candidates. Reuses the 30-day in-memory receipt cache.",
+        "Analyze past digital receipts for a single country ('nl', 'de' or 'hu') to identify regularly purchased items, average prices, purchase cadence, and restock candidates. Reuses the 30-day in-memory receipt cache.",
       annotations: { readOnlyHint: true },
       inputSchema: z.object({
         country: countryField,
@@ -67,7 +67,7 @@ export function registerPlannerTools(server: McpServer, c: LidlClient): void {
     {
       title: "Plan Lidl Grocery Trip (Per Country)",
       description:
-        "Plan a grocery trip for one country ('nl' or 'de') by matching regularly bought receipt items and optional extra items against active weekly leaflet offers and Lidl Plus coupons, surfacing unactivated coupons and due-for-restock staples.",
+        "Plan a grocery trip for one country ('nl', 'de' or 'hu') by matching regularly bought receipt items and optional extra items against active weekly leaflet offers and Lidl Plus coupons, surfacing unactivated coupons and due-for-restock staples.",
       annotations: { readOnlyHint: true },
       inputSchema: z.object({
         country: countryField,

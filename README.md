@@ -1,8 +1,8 @@
 # lidl-mcp
 
-Model Context Protocol (MCP) server for **Lidl (Lidl Plus)** with built-in multi-country support (`nl` & `de` in a single server). Connects AI assistants (like Claude Desktop, Cursor, and Continue) directly to Lidl’s supermarket services.
+Model Context Protocol (MCP) server for **Lidl (Lidl Plus)** with built-in multi-country support (`nl`, `de` & `hu` in a single server). Connects AI assistants (like Claude Desktop, Cursor, and Continue) directly to Lidl’s supermarket services.
 
-Features include **store search & opening hours**, **weekly digital leaflets & PDF brochures**, **Lidl Plus coupons & Coupon Plus**, **digital receipts (kassabonnen / Kassenbons)**, **loyalty summary & stampcards**, and **online shop product lookup**.
+Features include **store search & opening hours**, **weekly digital leaflets & PDF brochures**, **Lidl Plus coupons & Coupon Plus**, **digital receipts (kassabonnen / Kassenbons / blokkok)**, **loyalty summary & stampcards**, and **online shop product lookup**.
 
 ---
 
@@ -45,12 +45,13 @@ Endpoints:
 
 ---
 
-## 🌍 Multi-Country Support (`nl` & `de`)
+## 🌍 Multi-Country Support (`nl`, `de` & `hu`)
 
-A single `lidl-mcp` server supports both **Netherlands (`nl`)** and **Germany (`de`)** simultaneously:
+A single `lidl-mcp` server supports **Netherlands (`nl`)**, **Germany (`de`)** and **Hungary (`hu`)** simultaneously:
 - Default country comes from `LIDL_COUNTRY` (defaults to `nl`).
-- Pass `country: "nl"` or `country: "de"` on any country-aware tool to query across borders in the same session (e.g. comparing NL vs. DE weekly offers or checking receipts in both countries).
-- Response cache keys are scoped by host, country, language, and auth principal so `nl` and `de` responses never collide.
+- Pass `country: "nl"`, `country: "de"` or `country: "hu"` on any country-aware tool to query across borders in the same session (e.g. comparing NL vs. DE weekly offers or checking receipts in both countries).
+- Response cache keys are scoped by host, country, language, and auth principal so responses from different countries never collide.
+- Hungary (`hu`) uses the `Europe/Budapest` timezone and `hu_HU` locale; it has not yet been verified against every live Lidl Plus HU endpoint.
 
 ---
 
@@ -60,16 +61,16 @@ A single `lidl-mcp` server supports both **Netherlands (`nl`)** and **Germany (`
 | Tool | Type | Description |
 | :--- | :---: | :--- |
 | `lidl_login` | Auth / Session | Check authentication status, refresh expired access token if available, and fetch member identity. |
-| `lidl_get_profile` | Read | Get Lidl Accounts OIDC profile & loyalty card details (`nl` / `de`). |
+| `lidl_get_profile` | Read | Get Lidl Accounts OIDC profile & loyalty card details (`nl` / `de` / `hu`). |
 | `lidl_get_loyalty_program` | Read | Get loyalty program status, active stampcards, and bottle deposits. |
 | `lidl_cache_stats` | Read | Report process-scoped in-memory cache statistics (`hits`, `misses`, `entries`, `hitRate`). |
 
 ### 2. Stores & Opening Hours
 | Tool | Type | Description |
 | :--- | :---: | :--- |
-| `lidl_search_stores` | Read | Search NL or DE stores by city, postal code, address, `storeId`, or coordinates. |
+| `lidl_search_stores` | Read | Search NL, DE or HU stores by city, postal code, address, `storeId`, or coordinates. |
 | `lidl_get_store_details` | Read | Get store zone, offer region, amenities, and opening hours for a date. |
-| `lidl_get_favorite_store` | Read | Get the user's favorite Lidl store (`nl` / `de`). |
+| `lidl_get_favorite_store` | Read | Get the user's favorite Lidl store (`nl` / `de` / `hu`). |
 | `lidl_set_favorite_store` | Write | Set the user's favorite Lidl store (`storeId`, `nl` / `de`). |
 
 ### 3. Offers, Digital Leaflets, Brochures & Shop Products
@@ -92,7 +93,7 @@ A single `lidl-mcp` server supports both **Netherlands (`nl`)** and **Germany (`
 | `lidl_deactivate_coupon` | Write | Deactivate an activated Lidl Plus coupon. |
 | `lidl_get_coupon_plus` | Read | Get Coupon Plus spend goals and progress. |
 
-### 5. Digital Receipts (Kassabonnen / Kassenbons)
+### 5. Digital Receipts (Kassabonnen / Kassenbons / Blokkok)
 | Tool | Type | Description |
 | :--- | :---: | :--- |
 | `lidl_list_receipts` | Read | List digital receipts (`nl` / `de`, optional `yearOffset`). |
@@ -103,7 +104,7 @@ A single `lidl-mcp` server supports both **Netherlands (`nl`)** and **Germany (`
 ### 6. Grocery Trip Planning & Purchase History (Per Country)
 | Tool | Type | Description |
 | :--- | :---: | :--- |
-| `lidl_get_regular_products` | Read | Analyze past receipts for one country (`nl` or `de`) to find regular purchases, cadence, and restock candidates. |
+| `lidl_get_regular_products` | Read | Analyze past receipts for one country (`nl`, `de` or `hu`) to find regular purchases, cadence, and restock candidates. |
 | `lidl_plan_grocery_trip` | Read | Match regular purchases and optional extra items in one country against weekly leaflet offers and coupons. |
 
 ---
@@ -112,7 +113,7 @@ A single `lidl-mcp` server supports both **Netherlands (`nl`)** and **Germany (`
 
 | Variable | Description |
 | :--- | :--- |
-| `LIDL_COUNTRY` | Default 2-letter country code (`nl` or `de`, default: `nl`). |
+| `LIDL_COUNTRY` | Default 2-letter country code (`nl`, `de` or `hu`, default: `nl`). |
 | `LIDL_LANGUAGE` | Optional language override (`nl`, `de`, etc.). |
 | `LIDL_TOKENS_FILE` | Override path to `tokens.json` (defaults to `~/.config/lidl-mcp/tokens.json` or `/data/tokens.json`). |
 | `LIDL_REFRESH_TOKEN` | Bootstrap refresh token when no token file exists yet. |

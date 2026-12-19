@@ -1,4 +1,4 @@
-export type SupportedCountry = "nl" | "de";
+export type SupportedCountry = "nl" | "de" | "hu";
 
 export interface CountryContext {
   /** Lowercase 2-letter country code used in most Lidl API paths (e.g. "nl", "de"). */
@@ -31,6 +31,14 @@ const COUNTRY_PRESETS: Record<string, CountryContext> = {
     locale: "de_DE",
     zoneId: "Europe/Berlin",
     shopBaseUrl: "https://www.lidl.de",
+  },
+  hu: {
+    country: "hu",
+    isoCountryCode: "HU",
+    language: "hu",
+    locale: "hu_HU",
+    zoneId: "Europe/Budapest",
+    shopBaseUrl: "https://www.lidl.hu",
   },
 };
 

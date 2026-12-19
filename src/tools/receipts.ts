@@ -15,7 +15,7 @@ export function registerReceiptTools(server: McpServer, c: LidlClient): void {
     {
       title: "List Lidl Digital Receipts",
       description:
-        "List past digital receipts (kassabonnen / Kassenbons) for the authenticated user in NL or DE.",
+        "List past digital receipts (kassabonnen / Kassenbons / blokkok) for the authenticated user in NL, DE or HU.",
       annotations: { readOnlyHint: true },
       inputSchema: z.object({
         country: countryField,
@@ -72,7 +72,7 @@ export function registerReceiptTools(server: McpServer, c: LidlClient): void {
     {
       title: "Favorite or Unfavorite a Lidl Receipt",
       description:
-        "Mark or unmark a digital receipt as favorite in NL or DE.",
+        "Mark or unmark a digital receipt as favorite in NL, DE or HU.",
       annotations: {
         readOnlyHint: false,
         destructiveHint: false,

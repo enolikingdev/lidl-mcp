@@ -18,7 +18,7 @@ export function registerOfferTools(server: McpServer, c: LidlClient): void {
     {
       title: "Get Lidl Weekly Flyers & Brochures",
       description:
-        "List active Lidl digital folders/brochures (with validity dates, web view URLs, and PDF download links) for NL or DE. Works without authentication.",
+        "List active Lidl digital folders/brochures (with validity dates, web view URLs, and PDF download links) for NL, DE or HU. Works without authentication.",
       annotations: { readOnlyHint: true },
       inputSchema: z.object({
         country: countryField,
@@ -37,7 +37,7 @@ export function registerOfferTools(server: McpServer, c: LidlClient): void {
     {
       title: "Get Weekly Digital Leaflet Campaign Groups",
       description:
-        "List active weekly digital leaflet campaign groups and campaigns (e.g. 'Aanbiedingen', 'Unsere Aktionsprospekte') for NL or DE. Works without authentication.",
+        "List active weekly digital leaflet campaign groups and campaigns (e.g. 'Aanbiedingen', 'Unsere Aktionsprospekte') for NL, DE or HU. Works without authentication.",
       annotations: { readOnlyHint: true },
       inputSchema: z.object({
         country: countryField,
@@ -59,7 +59,7 @@ export function registerOfferTools(server: McpServer, c: LidlClient): void {
     {
       title: "Get Products in a Digital Leaflet Campaign",
       description:
-        "Fetch all discounted/featured products and prices inside a digital leaflet campaign ID for NL or DE. Works without authentication.",
+        "Fetch all discounted/featured products and prices inside a digital leaflet campaign ID for NL, DE or HU. Works without authentication.",
       annotations: { readOnlyHint: true },
       inputSchema: z.object({
         campaignId: z
@@ -79,7 +79,7 @@ export function registerOfferTools(server: McpServer, c: LidlClient): void {
     {
       title: "Search Weekly Lidl Leaflet Offers",
       description:
-        "Search across active weekly digital leaflet campaigns for matching products and deals in NL or DE. Works without authentication.",
+        "Search across active weekly digital leaflet campaigns for matching products and deals in NL, DE or HU. Works without authentication.",
       annotations: { readOnlyHint: true },
       inputSchema: z.object({
         query: z
@@ -158,7 +158,7 @@ export function registerOfferTools(server: McpServer, c: LidlClient): void {
     {
       title: "Get Lidl Online Shop Product Details",
       description:
-        "Fetch full Lidl online shop product details (title, pricing, specs, categories, canonical URL) by ERP product number for NL or DE. Works without authentication.",
+        "Fetch full Lidl online shop product details (title, pricing, specs, categories, canonical URL) by ERP product number for NL, DE or HU. Works without authentication.",
       annotations: { readOnlyHint: true },
       inputSchema: z.object({
         productErp: z
