@@ -131,6 +131,18 @@ A single `lidl-mcp` server supports **Netherlands (`nl`)**, **Germany (`de`)** a
 
 ---
 
+## 🗄️ Export Receipts to PostgreSQL
+
+`scripts/export-receipts-pg.ts` copies one calendar year of Lidl Plus receipts, with their line items, into PostgreSQL (`receipts` and `receipt_lines` tables, created if missing). It needs a saved Lidl session (`npm run login`). Receipts are keyed by ticket id, so a rerun only fetches new ones; `--refresh` re-fetches everything.
+
+```bash
+PGHOST=db.example.lan npx tsx scripts/export-receipts-pg.ts --year=2026 --country=hu
+```
+
+The connection uses the standard `PGHOST`, `PGPORT`, `PGDATABASE` and `PGUSER` variables (defaults: `localhost`, `5432`, `lidl`, `lidl`). The password is read from `PGPASSWORD` or `~/.pgpass`, as with `psql`.
+
+---
+
 ## 📄 License
 
 MIT — see [LICENSE](LICENSE).
